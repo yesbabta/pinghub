@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VENTUS.CHEATS — Minecraft Clients</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --glass-bg: rgba(255, 255, 255, 0.035);
+      --glass-bg-2: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --glass-border-strong: rgba(255, 255, 255, 0.30);
+      --glass-highlight: rgba(255, 255, 255, 0.32);
+      --text: #ffffff;
+      --text-dim: rgba(255, 255, 255, 0.58);
+      --text-faint: rgba(255, 255, 255, 0.30);
+      --radius: 28px;
+      --radius-sm: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ============================================
+       PRELOADER (Uiverse.io by narmesh_sah)
+       ============================================ */
+    .preloader-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    .preloader-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader {
+      position: relative;
+      width: 100%;
+      height: 60vh;
+      max-width: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 2px #fff);
+    }
+
+    .crack {
+      position: absolute;
+      width: 10%;
+      aspect-ratio: 1;
+      background-color: #fef3fc;
+      clip-path: polygon(
+        50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+        50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+      );
+      animation: rotate 6s infinite;
+    }
+
+    .crack2 { width: 12%; animation-delay: 1s; }
+    .crack3 { width: 14%; animation-delay: 1.5s; }
+    .crack4 { width: 16%; animation-delay: 2s; }
+    .crack5 { width: 18%; animation-delay: 2.5s; }
+
+    @keyframes rotate {
+      to { rotate: 360deg; }
+    }
+
+    .preloader-text {
+      margin-top: 2rem;
+      font-size: 11px;
+      letter-spacing: 0.45em;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 700;
+      text-transform: uppercase;
+      animation: preloaderPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes preloaderPulse {
+      0%, 100% { opacity: 0.35; }
+      50%      { opacity: 1; }
+    }
+
+    /* ============================================
+       BACKGROUND LAYERS
+       ============================================ */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 1400px 900px at 50% -20%, rgba(255,255,255,0.055), transparent 60%),
+        radial-gradient(ellipse 900px 700px at 100% 100%, rgba(255,255,255,0.035), transparent 60%),
+        #000000;
+    }
+
+    .bg-canvas::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 35%, transparent 100%);
+    }
+
+    .bg-canvas::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.5;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      pointer-events: none;
+      animation: drift 26s ease-in-out infinite alternate;
+    }
+    .bg-glow.g1 { width: 640px; height: 640px; top: -200px; left: 6%;  background: rgba(255,255,255,0.09); }
+    .bg-glow.g2 { width: 700px; height: 700px; bottom: -240px; right: 2%; background: rgba(255,255,255,0.06); animation-delay: -9s; }
+    .bg-glow.g3 { width: 420px; height: 420px; top: 50%; left: 60%; background: rgba(255,255,255,0.045); animation-delay: -17s; }
+
+    @keyframes drift {
+      0%   { transform: translate(0, 0) scale(1); opacity: 0.6; }
+      100% { transform: translate(60px, -50px) scale(1.2); opacity: 1; }
+    }
+
+    /* ============================================
+       BACKGROUND CUBE (Uiverse.io by Praashoo7)
+       ============================================ */
+    .bg-cube {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* --- Original Uiverse cube styles --- */
+    .main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loaders,
+    .loadersB {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader {
+      position: absolute;
+      width: 1.15em;
+      height: 13em;
+      border-radius: 50px;
+      background: #e0e0e0;
+    }
+    .loader:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1.15em;
+      height: 5em;
+      background: #e0e0e0;
+      border-radius: 50px;
+      border: 1px solid #e2e2e2;
+      box-shadow:
+        inset 5px 5px 15px #d3d2d2ab,
+        inset -5px -5px 15px #e9e9e9ab;
+      mask-image: linear-gradient(to bottom, black calc(100% - 48px), transparent 100%);
+    }
+    .loader::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 1.15em;
+      height: 4.5em;
+      background: #e0e0e0;
+      border-radius: 50px;
+      border: 1px solid #e2e2e2;
+      box-shadow:
+        inset 5px 5px 15px #d3d2d2ab,
+        inset -5px -5px 15px #e9e9e9ab;
+      mask-image: linear-gradient(to top, black calc(100% - 48px), transparent 100%);
+    }
+    .loaderA {
+      position: absolute;
+      width: 1.15em;
+      height: 13em;
+      border-radius: 50px;
+      background: transparent;
+    }
+    .ball0, .ball1, .ball2, .ball3, .ball4,
+    .ball5, .ball6, .ball7, .ball8, .ball9 {
+      width: 1.15em;
+      height: 1.15em;
+      box-shadow:
+        rgba(0, 0, 0, 0.17) 0px -10px 10px 0px inset,
+        rgba(0, 0, 0, 0.15) 0px -15px 15px 0px inset,
+        rgba(0, 0, 0, 0.1) 0px -40px 20px 0px inset,
+        rgba(0, 0, 0, 0.06) 0px 2px 1px,
+        rgba(0, 0, 0, 0.09) 0px 4px 2px,
+        rgba(0, 0, 0, 0.09) 0px 8px 4px,
+        rgba(0, 0, 0, 0.09) 0px 16px 8px,
+        rgba(0, 0, 0, 0.09) 0px 32px 16px,
+        0px -1px 15px -8px rgba(0, 0, 0, 0.09);
+      border-radius: 50%;
+      transition: transform 800ms cubic-bezier(1, -0.4, 0, 1.4);
+      background-color: rgb(232, 232, 232, 1);
+      animation: 3.63s move ease-in-out infinite;
+    }
+
+    .loader:nth-child(2)  { transform: rotate(20deg); }
+    .loader:nth-child(3)  { transform: rotate(40deg); }
+    .loader:nth-child(4)  { transform: rotate(60deg); }
+    .loader:nth-child(5)  { transform: rotate(80deg); }
+    .loader:nth-child(6)  { transform: rotate(100deg); }
+    .loader:nth-child(7)  { transform: rotate(120deg); }
+    .loader:nth-child(8)  { transform: rotate(140deg); }
+    .loader:nth-child(9)  { transform: rotate(160deg); }
+
+    .loaderA:nth-child(2) { transform: rotate(20deg); }
+    .loaderA:nth-child(3) { transform: rotate(40deg); }
+    .loaderA:nth-child(4) { transform: rotate(60deg); }
+    .loaderA:nth-child(5) { transform: rotate(80deg); }
+    .loaderA:nth-child(6) { transform: rotate(100deg); }
+    .loaderA:nth-child(7) { transform: rotate(120deg); }
+    .loaderA:nth-child(8) { transform: rotate(140deg); }
+    .loaderA:nth-child(9) { transform: rotate(160deg); }
+
+    .ball1 { animation-delay: 0.2s; }
+    .ball2 { animation-delay: 0.4s; }
+    .ball3 { animation-delay: 0.6s; }
+    .ball4 { animation-delay: 0.8s; }
+    .ball5 { animation-delay: 1s; }
+    .ball6 { animation-delay: 1.2s; }
+    .ball7 { animation-delay: 1.4s; }
+    .ball8 { animation-delay: 1.6s; }
+    .ball9 { animation-delay: 1.8s; }
+
+    @keyframes move {
+      0%   { transform: translateY(0em); }
+      50%  { transform: translateY(12em); }
+      100% { transform: translateY(0em); }
+    }
+
+    /* --- Positioning overrides for background context --- */
+    .bg-cube .main {
+      position: relative;
+      width: 13em;
+      height: 13em;
+      transform: scale(2.2);
+    }
+
+    .bg-cube .loader,
+    .bg-cube .loaderA {
+      top: 50%;
+      left: 50%;
+      margin-top: -6.5em;
+      margin-left: -0.575em;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.6) 100%);
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+      box-shadow: 0 0 5px rgba(255,255,255,0.7);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(1); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-115vh) scale(0.35); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 3;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      animation: fadeDown 0.8s cubic-bezier(0.22,1,0.36,1) both;
+      margin: 0 -28px;
+      padding-left: 28px;
+      padding-right: 28px;
+      background: rgba(0,0,0,0.55);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 6px 18px rgba(0,0,0,0.6);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s;
+    }
+
+    .logo-mark::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255,255,255,0.20), transparent 55%);
+      pointer-events: none;
+    }
+
+    .logo-mark img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      display: block;
+      filter: invert(1) brightness(1.2) drop-shadow(0 0 6px rgba(255,255,255,0.35));
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .logo:hover .logo-mark { box-shadow: inset 0 1px 0 var(--glass-highlight), 0 6px 24px rgba(255,255,255,0.15); }
+    .logo:hover .logo-mark img { transform: scale(1.12) rotate(-6deg); }
+
+    .logo-text { line-height: 1; }
+    .logo-text .primary { display: block; font-weight: 900; letter-spacing: -0.03em; }
+    .logo-text .secondary {
+      display: block;
+      font-size: 9.5px;
+      letter-spacing: 0.26em;
+      color: var(--text-faint);
+      font-weight: 600;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    nav { display: flex; align-items: center; gap: 2px; }
+
+    nav a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: color 0.25s, background 0.25s;
+    }
+    nav a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+
+    /* ===== HERO ===== */
+    .hero { padding: 90px 0 100px; position: relative; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-copy { animation: fadeUp 0.9s 0.1s cubic-bezier(0.22,1,0.36,1) both; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 22px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: rgba(255,255,255,0.35);
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 6.5vw, 84px);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.85) 40%, rgba(255,255,255,0.30) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero h1 .sub {
+      display: block;
+      font-size: 0.42em;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: rgba(255,255,255,0.45);
+      margin-top: 10px;
+    }
+
+    .hero p {
+      max-width: 480px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-dim);
+      margin-bottom: 36px;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      animation: fadeUp 0.9s 0.25s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .stat-card {
+      padding: 22px 20px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 10px 30px rgba(0,0,0,0.5);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), border-color 0.3s;
+    }
+
+    .stat-card:hover { transform: translateY(-4px); border-color: var(--glass-border-strong); }
+    .stat-card.wide { grid-column: 1 / -1; }
+
+    .stat-num {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      font-weight: 600;
+    }
+
+    /* ===== BUTTON ===== */
+    .btn-glass {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 28px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 -1px 0 rgba(255,255,255,0.04),
+        0 10px 30px rgba(0,0,0,0.55);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s, background 0.3s, border-color 0.3s;
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, transparent 55%);
+      pointer-events: none;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+
+    .btn-glass:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
+      border-color: rgba(255,255,255,0.32);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.45),
+        inset 0 -1px 0 rgba(255,255,255,0.06),
+        0 18px 44px rgba(0,0,0,0.7),
+        0 0 40px rgba(255,255,255,0.05);
+    }
+
+    .btn-glass:hover::before { opacity: 1; }
+    .btn-glass:active { transform: translateY(0) scale(0.985); }
+
+    .btn-glass.primary {
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+      border-color: rgba(255,255,255,0.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.50),
+        inset 0 -1px 0 rgba(255,255,255,0.08),
+        0 14px 36px rgba(0,0,0,0.6);
+    }
+
+    .btn-glass.primary:hover {
+      background: linear-gradient(135deg, rgba(255,255,255,0.26), rgba(255,255,255,0.10));
+      border-color: rgba(255,255,255,0.50);
+    }
+
+    .btn-glass .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      transform: scale(0);
+      animation: ripple 0.7s cubic-bezier(0.22,1,0.36,1);
+      pointer-events: none;
+    }
+
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255,255,255,0.25);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== SECTION ===== */
+    .section-head {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .section-head .kicker {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      color: var(--text-faint);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      position: relative;
+      padding: 0 18px;
+    }
+
+    .section-head .kicker::before,
+    .section-head .kicker::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35));
+    }
+    .section-head .kicker::before { right: 100%; }
+    .section-head .kicker::after  { left: 100%; transform: scaleX(-1); }
+
+    .section-head h2 {
+      font-size: clamp(30px, 4.2vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #fff, rgba(255,255,255,0.55));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ===== GRID (3 columns) ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-bottom: 100px;
+    }
+
+    /* 5 clients — last row of 2 centered */
+    .grid > .client-card:nth-child(4) { grid-column: 1 / span 1; }
+    .grid > .client-card:nth-child(5) { grid-column: 2 / span 1; }
+
+    .client-card {
+      position: relative;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 -1px 0 rgba(255,255,255,0.03),
+        0 16px 48px rgba(0,0,0,0.6);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      overflow: hidden;
+      transition:
+        transform 0.5s cubic-bezier(0.22,1,0.36,1),
+        box-shadow 0.5s cubic-bezier(0.22,1,0.36,1),
+        border-color 0.4s;
+      opacity: 0;
+      transform: translateY(30px);
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+
+    .client-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.22,1,0.36,1),
+        box-shadow 0.5s,
+        border-color 0.4s;
+    }
+
+    .client-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+      opacity: 0.8;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .client-card::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -80%;
+      width: 50%;
+      height: 220%;
+      background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.09) 50%, transparent 80%);
+      transform: rotate(18deg);
+      transition: left 1s cubic-bezier(0.22,1,0.36,1);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .client-card:hover::after { left: 160%; }
+
+    .client-card:hover {
+      transform: translateY(-8px) scale(1.012);
+      border-color: var(--glass-border-strong);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.55),
+        inset 0 -1px 0 rgba(255,255,255,0.08),
+        0 36px 80px rgba(0,0,0,0.8),
+        0 0 70px rgba(255,255,255,0.05);
+    }
+
+    .client-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #060606;
+      flex-shrink: 0;
+    }
+
+    .client-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 1s cubic-bezier(0.22,1,0.36,1), filter 0.8s;
+      filter: grayscale(1) contrast(1.18) brightness(0.8);
+    }
+
+    .client-card:hover .client-cover img {
+      transform: scale(1.07);
+      filter: grayscale(1) contrast(1.22) brightness(0.95);
+    }
+
+    .client-cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, transparent 35%, rgba(0,0,0,0.6) 85%, rgba(0,0,0,0.95) 100%);
+      pointer-events: none;
+    }
+
+    .client-cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .client-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 3;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.96);
+      color: #000;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5), inset 0 -1px 0 rgba(0,0,0,0.1);
+    }
+
+    .client-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .client-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .client-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .client-icon img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+      filter: grayscale(1) brightness(1.5);
+    }
+
+    .client-body h3 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #fff 20%, rgba(255,255,255,0.75) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .client-body .desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .client-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 14px 14px 14px 16px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 14px;
+    }
+
+    .client-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.72);
+    }
+
+    .client-features li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.45);
+      margin-top: 7px;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px rgba(255,255,255,0.35);
+    }
+
+    .client-features li strong { color: #fff; font-weight: 600; }
+
+    .client-meta {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.62);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .tag.free {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border-color: rgba(255,255,255,0.30);
+      box-shadow: 0 0 14px rgba(255,255,255,0.10);
+    }
+
+    .btn-download {
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 13px;
+      margin-top: auto;
+    }
+
+    .btn-download.loading,
+    .btn-download.done { pointer-events: none; }
+
+    .btn-download.done {
+      background: rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.40);
+    }
+
+    /* ===== VERSION SLIDE-OVER ===== */
+    .version-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: flex-end;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(12px) saturate(120%);
+      -webkit-backdrop-filter: blur(12px) saturate(120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .version-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .version-panel {
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      background: linear-gradient(160deg, rgba(20,20,20,0.98), rgba(8,8,8,0.99));
+      border-left: 1px solid rgba(255,255,255,0.12);
+      box-shadow: -30px 0 80px rgba(0,0,0,0.8), inset 1px 0 0 rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
+      overflow: hidden;
+    }
+
+    .version-overlay.open .version-panel { transform: translateX(0); }
+
+    .version-header {
+      padding: 28px 28px 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .version-header h3 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .version-header .sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .version-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background 0.25s, transform 0.25s, border-color 0.25s;
+    }
+
+    .version-close:hover {
+      background: rgba(255,255,255,0.14);
+      border-color: rgba(255,255,255,0.30);
+      transform: scale(1.08) rotate(90deg);
+    }
+
+    .version-list {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .version-list::-webkit-scrollbar { width: 6px; }
+    .version-list::-webkit-scrollbar-track { background: transparent; }
+    .version-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
+    .version-list::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+
+    .version-group-header {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.42);
+      padding: 16px 10px 6px;
+      margin-top: 4px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .version-group-header:first-child {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .version-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .version-item:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.22);
+      transform: translateX(6px);
+    }
+
+    .version-item:active { transform: translateX(2px) scale(0.985); }
+
+    .version-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      flex: 1;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .version-name em {
+      font-style: normal;
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 500;
+      margin-left: 6px;
+    }
+
+    .version-name .forge-badge {
+      display: inline-block;
+      font-size: 9px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .version-meta {
+      font-size: 10.5px;
+      color: rgba(255,255,255,0.42);
+      font-weight: 600;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .version-meta.new {
+      color: #fff;
+      background: rgba(255,255,255,0.16);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 10px rgba(255,255,255,0.10);
+    }
+
+    .version-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.06);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      transition: background 0.2s, border-color 0.2s, transform 0.3s;
+    }
+
+    .version-item:hover .version-arrow {
+      background: rgba(255,255,255,0.22);
+      border-color: rgba(255,255,255,0.35);
+      transform: translateY(2px);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 40px 0 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: var(--text-faint);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.4);
+      font-size: 10.5px;
+      text-transform: uppercase;
+    }
+
+    footer .brand-mini img {
+      width: 16px;
+      height: 16px;
+      filter: invert(1);
+      opacity: 0.5;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: rgba(12,12,12,0.92);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.10);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.22,1,0.36,1), transform 0.35s cubic-bezier(0.22,1,0.36,1);
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .grid > .client-card:nth-child(4) { grid-column: 1; }
+      .grid > .client-card:nth-child(5) { grid-column: 2; }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-stats { max-width: 480px; }
+    }
+
+    @media (max-width: 720px) {
+      nav { display: none; }
+      .container { padding: 0 20px; }
+      header { margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+      .hero { padding: 60px 0 70px; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .grid > .client-card:nth-child(4),
+      .grid > .client-card:nth-child(5) { grid-column: 1; }
+      footer { justify-content: center; text-align: center; }
+      .logo-text .secondary { font-size: 8.5px; letter-spacing: 0.20em; }
+      .version-panel { max-width: 100%; }
+      .bg-cube .main { transform: scale(1.4); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== PRELOADER ===== -->
+  <div class="preloader-screen" id="preloaderScreen" aria-hidden="true">
+    <div class="preloader">
+      <div class="crack crack1"></div>
+      <div class="crack crack2"></div>
+      <div class="crack crack3"></div>
+      <div class="crack crack4"></div>
+      <div class="crack crack5"></div>
+    </div>
+    <div class="preloader-text">LOADING</div>
+  </div>
+
+  <!-- ===== BACKGROUND ===== -->
+  <div class="bg-canvas" id="bgCanvas" aria-hidden="true">
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="bg-glow g3"></div>
+  </div>
+
+  <!-- ===== BACKGROUND CUBE ===== -->
+  <div class="bg-cube" aria-hidden="true">
+    <div class="main">
+      <div class="up">
+        <div class="loaders">
+          <div class="loader"></div>
+          <div class="loader"></div>
+          <div class="loader"></div>
+          <div class="loader"></div>
+          <div class="loader"></div>
+          <div class="loader"></div>
+          <div class="loader"></div>
+          <div class="loader"></div>
+          <div class="loader"></div>
+          <div class="loader"></div>
+        </div>
+        <div class="loadersB">
+          <div class="loaderA"><div class="ball0"></div></div>
+          <div class="loaderA"><div class="ball1"></div></div>
+          <div class="loaderA"><div class="ball2"></div></div>
+          <div class="loaderA"><div class="ball3"></div></div>
+          <div class="loaderA"><div class="ball4"></div></div>
+          <div class="loaderA"><div class="ball5"></div></div>
+          <div class="loaderA"><div class="ball6"></div></div>
+          <div class="loaderA"><div class="ball7"></div></div>
+          <div class="loaderA"><div class="ball8"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-mark">
+          <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/verdaccio.svg" alt="VENTUS" />
+        </div>
+        <div class="logo-text">
+          <span class="primary">VENTUS</span>
+          <span class="secondary">.CHEATS</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#clients">Clients</a>
+        <a href="#faq">FAQ</a>
+        <a href="#support">Support</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">Free Minecraft Clients</div>
+          <h1>
+            <span class="grad">Top Cheat Clients</span>
+            <span class="sub">for Minecraft · free only</span>
+          </h1>
+          <p>
+            Collection of the best free clients for competitive play, anarchy
+            and Crystal PvP. Everything free, with direct download links.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-glass primary" id="exploreBtn">⚡ Explore Clients</button>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-num">5</div>
+            <div class="stat-label">Clients</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Modules</div>
+          </div>
+          <div class="stat-card wide">
+            <div class="stat-num">80+</div>
+            <div class="stat-label">Minecraft Versions</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="clients">
+      <div class="section-head">
+        <span class="kicker">Collection · Free Only</span>
+        <h2>Choose Your Client</h2>
+      </div>
+      <div class="grid" id="clientGrid"></div>
+    </section>
+
+    <footer>
+      <div class="brand-mini">
+        <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/verdaccio.svg" alt="" />
+        VENTUS.CHEATS
+      </div>
+      <span>© 2026 VENTUS.CHEATS · All rights reserved</span>
+    </footer>
+  </div>
+
+  <!-- ===== VERSION SLIDE-OVER ===== -->
+  <div class="version-overlay" id="versionOverlay" role="dialog" aria-modal="true" aria-labelledby="versionTitle">
+    <div class="version-panel">
+      <div class="version-header">
+        <div>
+          <h3 id="versionTitle">Choose Version</h3>
+          <div class="sub" id="versionSubtitle">Select the Minecraft version</div>
+        </div>
+        <button class="version-close" id="versionClose" aria-label="Close">×</button>
+      </div>
+      <div class="version-list" id="versionList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span>✓</span>
+    <span id="toastText">Done</span>
+  </div>
+
+  <!-- ===== PRELOADER FALLBACK (non-module, always runs) ===== -->
+  <script>
+    (function () {
+      var preloader = document.getElementById('preloaderScreen');
+      if (!preloader) return;
+
+      var hidden = false;
+      function hidePreloader() {
+        if (hidden) return;
+        hidden = true;
+        preloader.classList.add('hidden');
+        setTimeout(function () {
+          if (preloader && preloader.parentNode) {
+            preloader.parentNode.removeChild(preloader);
+          }
+        }, 800);
+      }
+
+      // Try to hide after window load + small delay
+      if (document.readyState === 'complete') {
+        setTimeout(hidePreloader, 1600);
+      } else {
+        window.addEventListener('load', function () {
+          setTimeout(hidePreloader, 1600);
+        });
+      }
+
+      // Hard fallback — no matter what, hide after 6s
+      setTimeout(hidePreloader, 6000);
+    })();
+  </script>
+
+  <script type="module">
+    import { LiquidGlass } from 'https://cdn.jsdelivr.net/npm/@ybouane/liquidglass/dist/index.js';
+
+    // ============================================================
+    // WURST VERSIONS — full list from wurstclient.net
+    // ============================================================
+    const WURST_URL = 'https://www.wurstclient.net/download/';
+    const wurstVersions = [
+      // Minecraft 26.x
+      { v: '26.4.1',        info: 'latest', status: 'new', group: 'Minecraft 26.x' },
+      { v: '26.4',          info: 'latest', status: 'new', group: 'Minecraft 26.x' },
+      { v: '26.3',          info: 'latest', status: 'new', group: 'Minecraft 26.x' },
+      { v: '26.2',          info: 'latest', status: 'new', group: 'Minecraft 26.x' },
+      { v: '26.1 – 26.1.2', build: '26.1.2', info: 'latest', status: 'new', group: 'Minecraft 26.x' },
+      { v: '26.1 – 26.1.2', build: '26.1.1', info: 'old', status: 'old', group: 'Minecraft 26.x' },
+      { v: '26.1 – 26.1.2', build: '26.1',   info: 'old', status: 'old', group: 'Minecraft 26.x' },
+      // Minecraft 1.21.x
+      { v: '1.21.11 / 25.4', info: 'latest', status: 'new', group: 'Minecraft 1.21.x' },
+      { v: '1.21.9 – 1.21.10', build: '1.21.10', info: '25.3', status: 'old', group: 'Minecraft 1.21.x' },
+      { v: '1.21.9 – 1.21.10', build: '1.21.9',  info: '25.3', status: 'old', group: 'Minecraft 1.21.x' },
+      { v: '1.21.6 – 1.21.8', build: '1.21.8', info: '25.2', status: 'old', group: 'Minecraft 1.21.x' },
+      { v: '1.21.6 – 1.21.8', build: '1.21.7', info: '25.2', status: 'old', group: 'Minecraft 1.21.x' },
+      { v: '1.21.6 – 1.21.8', build: '1.21.6', info: '25.2', status: 'old', group: 'Minecraft 1.21.x' },
+      { v: '1.21.5 / 25.1', info: '25.1', status: 'old', group: 'Minecraft 1.21.x' },
+      { v: '1.21.4', info: 'old', status: 'old', group: 'Minecraft 1.21.x' },
+      { v: '1.21.2 – 1.21.3', build: '1.21.3', info: 'old', status: 'old', group: 'Minecraft 1.21.x' },
+      { v: '1.21.2 – 1.21.3', build: '1.21.2', info: 'old', status: 'old', group: 'Minecraft 1.21.x' },
+      { v: '1.21 – 1.21.1', build: '1.21.1', info: 'old', status: 'old', group: 'Minecraft 1.21.x' },
+      { v: '1.21 – 1.21.1', build: '1.21',   info: 'old', status: 'old', group: 'Minecraft 1.21.x' },
+      // Minecraft 1.20.x
+      { v: '1.20.5 – 1.20.6', build: '1.20.6', info: 'old', status: 'old', group: 'Minecraft 1.20.x' },
+      { v: '1.20.5 – 1.20.6', build: '1.20.5', info: 'old', status: 'old', group: 'Minecraft 1.20.x' },
+      { v: '1.20.3 – 1.20.4', build: '1.20.4', info: 'old', status: 'old', group: 'Minecraft 1.20.x' },
+      { v: '1.20.3 – 1.20.4', build: '1.20.3', info: 'old', status: 'old', group: 'Minecraft 1.20.x' },
+      { v: '1.20.2', info: 'old', status: 'old', group: 'Minecraft 1.20.x' },
+      { v: '1.20 – 1.20.1', build: '1.20.1', info: 'old', status: 'old', group: 'Minecraft 1.20.x' },
+      { v: '1.20 – 1.20.1', build: '1.20',   info: 'old', status: 'old', group: 'Minecraft 1.20.x' },
+      // Old versions
+      { v: '1.19.4', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.19.3', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.19.2', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.19.84 (1.19.1)', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.19', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.18.2', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.18 – 1.18.1', build: '1.18.1', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.18 – 1.18.1', build: '1.18',   info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.17.1', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.17',   info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.16.2 – 1.16.5', build: '1.16.5', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.16.2 – 1.16.5', build: '1.16.4', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.16.2 – 1.16.5', build: '1.16.3', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.16.2 – 1.16.5', build: '1.16.2', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.16 – 1.16.1', build: '1.16.1', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.16 – 1.16.1', build: '1.16',   info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.15 – 1.15.2', build: '1.15.2', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.15 – 1.15.2', build: '1.15.1', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.15 – 1.15.2', build: '1.15',   info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.14.2 – 1.14.4', build: '1.14.4', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.14.2 – 1.14.4', build: '1.14.3', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.14.2 – 1.14.4', build: '1.14.2', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.12 – 1.12.2', build: '1.12', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.11 – 1.11.2', build: '1.11', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.10 – 1.10.2', build: '1.10', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.9 – 1.9.2',   build: '1.9',  info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.8 – 1.8.9',   build: '1.8',  info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' },
+      { v: '1.7.2 – 1.7.10', build: '1.7.2', info: 'old', status: 'old', group: 'Old versions (1.19 – 1.7.2)' }
+    ].map(v => ({ ...v, url: WURST_URL }));
+
+    // ============================================================
+    // CLIENTS — free only (Nursultan removed)
+    // ============================================================
+    const clients = [
+      {
+        name: 'Aristois Client',
+        icon: 'https://aristois.net/favicon.ico',
+        cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJAKb31RmhnDAHm1qhL-2od3fp8Il51HXQwZBob93o9w&s=10',
+        desc: 'Free open-source utility client with 120+ modules. Known for its clean menu and frequent updates.',
+        features: [
+          '<strong>XRay</strong> — highlights ores and chests',
+          '<strong>Fly</strong> — fly in survival mode',
+          '<strong>Night Vision</strong> — see in the dark',
+          '<strong>AutoCrystal</strong> — automatic crystal PvP',
+          '<strong>Addons Manager</strong> — install third-party mods in-game'
+        ],
+        tags: ['Free', 'Utility', 'Open Source'],
+        hot: false,
+        download: 'https://aristois.net/download',
+        versions: [
+          { v: '1.21.4', url: 'https://ru-minecraft.ru/engine/download.php?id=238975', info: '2.9 Kb', status: 'new' },
+          { v: '1.21.1', url: 'https://ru-minecraft.ru/engine/download.php?id=238974', info: '2.9 Kb', status: 'new' },
+          { v: '1.21',   url: 'https://ru-minecraft.ru/engine/download.php?id=193010', info: '2.87 Kb', status: 'new' },
+          { v: '1.20.6', url: 'https://ru-minecraft.ru/engine/download.php?id=191821', info: '2.89 Kb', status: 'old' },
+          { v: '1.20.4', url: 'https://ru-minecraft.ru/engine/download.php?id=191820', info: '2.89 Kb', status: 'old' },
+          { v: '1.20.1', url: 'https://ru-minecraft.ru/engine/download.php?id=191819', info: '2.89 Kb', status: 'old' },
+          { v: '1.19.4', url: 'https://ru-minecraft.ru/engine/download.php?id=191818', info: '2.89 Kb', status: 'old' },
+          { v: '1.19.2', url: 'https://ru-minecraft.ru/engine/download.php?id=191817', info: '2.89 Kb', status: 'old' },
+          { v: '1.18.2', url: 'https://ru-minecraft.ru/engine/download.php?id=191816', info: '2.65 Kb', status: 'old' },
+          { v: '1.17.1', url: 'https://ru-minecraft.ru/engine/download.php?id=191815', info: '2.65 Kb', status: 'old' },
+          { v: '1.16.5', url: 'https://ru-minecraft.ru/engine/download.php?id=191814', info: '2.65 Kb', status: 'old' },
+          { v: '1.15.2', url: 'https://ru-minecraft.ru/engine/download.php?id=191813', info: '2.65 Kb', status: 'old' },
+          { v: '1.14.4', url: 'https://ru-minecraft.ru/engine/download.php?id=191812', info: '2.65 Kb', status: 'old' },
+          { v: '1.12.2', url: 'https://ru-minecraft.ru/engine/download.php?id=191810', info: '2.56 Kb', status: 'old' },
+          { v: '1.12.2', url: 'https://ru-minecraft.ru/engine/download.php?id=191808', info: '3.21 Mb', status: 'old', forge: true },
+          { v: '1.8.9',  url: 'https://ru-minecraft.ru/engine/download.php?id=191809', info: '2.65 Kb', status: 'old' }
+        ]
+      },
+      {
+        name: 'Delta Client',
+        icon: 'https://deltaclient.fun/favicon.ico',
+        cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHGGK_W-ya2USRlLGb55AuCknIOgXDIkjA4uvtfdOJ-A&s=10',
+        desc: 'Client focused on visual improvements and QoL features. Great for anarchy and custom-mode servers.',
+        features: [
+          '<strong>Auto Auth</strong> — automatic server login',
+          '<strong>AutoSwap</strong> — item switching for farming',
+          '<strong>World Settings</strong> — auto events and delays',
+          '<strong>Custom UI</strong> — custom menus and visual effects',
+          '<strong>PC Tweaks</strong> — bulk select and improved search'
+        ],
+        tags: ['Free', 'Anarchy', 'QoL'],
+        hot: false,
+        download: 'https://deltaclient.fun/'
+      },
+      {
+        name: 'Wurst Client',
+        icon: 'https://www.wurstclient.net/favicon.ico',
+        cover: 'https://images.wurstclient.net/_media/logo/wurst_253x64_ll.webp',
+        desc: 'Legendary free open-source client with tons of features. Stable, open, and constantly updated.',
+        features: [
+          '<strong>KillAura</strong> — auto-attack nearby enemies',
+          '<strong>Fly</strong> — flight and gravity bypass',
+          '<strong>XRay</strong> — find ores through blocks',
+          '<strong>AutoTool</strong> — automatic tool selection',
+          '<strong>ClickGUI</strong> — convenient categorized menu'
+        ],
+        tags: ['Free', 'Open Source', 'Classic'],
+        hot: true,
+        download: WURST_URL,
+        versions: wurstVersions
+      },
+      {
+        name: 'Meteor Client',
+        icon: 'https://meteorclient.com/icon.png',
+        cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMF4LIWp7zNgr7-RqOi7lNJ1GtCYq24lVvL7drgkmS-g&s=10',
+        desc: 'Powerful Fabric client with modular architecture. Ideal for anarchy and automation.',
+        features: [
+          '<strong>Baritone</strong> — automatic navigation and mining',
+          '<strong>KillAura</strong> — combat modules with fine-tuning',
+          '<strong>ESP</strong> — highlight entities and players',
+          '<strong>AutoMine</strong> — automatic resource gathering',
+          '<strong>Session Profile</strong> — quick profile switching'
+        ],
+        tags: ['Free', 'Fabric', 'Open Source'],
+        hot: false,
+        download: 'https://meteorclient.com/',
+        versions: [
+          { v: '1.21.11', url: 'https://meteorclient.com/', info: 'latest', status: 'new' },
+          { v: '1.21.4',  url: 'https://meteorclient.com/', info: 'archive', status: 'old' },
+          { v: '1.20.1',  url: 'https://meteorclient.com/', info: 'archive', status: 'old' }
+        ]
+      },
+      {
+        name: 'Lambda Client',
+        icon: 'https://raw.githubusercontent.com/lambda-client/assets/main/lambda%20logo%20text.svg',
+        cover: 'https://via.placeholder.com/640x360/0a0a0a/ffffff?text=LAMBDA',
+        desc: 'Client with 190+ modules and deep customization. Known for high-speed ESP and automation.',
+        features: [
+          '<strong>High-Speed ESP</strong> — rendering without FPS drops',
+          '<strong>1000+ Settings</strong> — deep configuration of everything',
+          '<strong>PacketMine</strong> — block break queue',
+          '<strong>ElytraFly</strong> — multiple flight modes',
+          '<strong>AutoEat</strong> — automatic food eating'
+        ],
+        tags: ['Free', 'Utility', 'Open Source'],
+        hot: false,
+        download: 'https://github.com/lambda-client/lambda/releases',
+        versions: [
+          { v: '1.21.5', url: 'https://github.com/lambda-client/lambda/releases', info: '0.0.1+1.21.5', status: 'new' },
+          { v: '1.12.2', url: 'https://github.com/lambda-client/lambda-legacy/releases', info: 'legacy', status: 'old' }
+        ]
+      }
+    ];
+
+    // ============================================================
+    // RENDER CARDS
+    // ============================================================
+    const grid = document.getElementById('clientGrid');
+
+    clients.forEach((client, index) => {
+      const card = document.createElement('article');
+      card.className = 'client-card';
+      card.style.transitionDelay = `${index * 0.05}s`;
+
+      const iconHTML = client.icon
+        ? `<div class="client-icon"><img src="${client.icon}" alt="" loading="lazy" onerror="this.style.display='none'" /></div>`
+        : '';
+
+      card.innerHTML = `
+        <div class="client-cover">
+          ${client.hot ? '<span class="client-badge">HOT</span>' : ''}
+          <img src="${client.cover}" alt="${client.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/640x360/0a0a0a/ffffff?text=${encodeURIComponent(client.name)}'" />
+        </div>
+        <div class="client-body">
+          <div class="client-title-row">
+            ${iconHTML}
+            <h3>${client.name}</h3>
+          </div>
+          <p class="desc">${client.desc}</p>
+          <ul class="client-features">
+            ${client.features.map(f => `<li>${f}</li>`).join('')}
+          </ul>
+          <div class="client-meta">
+            ${client.tags.map(t => `<span class="tag ${t === 'Free' ? 'free' : ''}">${t}</span>`).join('')}
+          </div>
+          <button class="btn-glass btn-download" data-index="${index}">
+            ⬇ Download
+          </button>
+        </div>
+      `;
+
+      grid.appendChild(card);
+    });
+
+    // ============================================================
+    // SCROLL REVEAL
+    // ============================================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.client-card').forEach(card => observer.observe(card));
+
+    // ============================================================
+    // RIPPLE
+    // ============================================================
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-glass');
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 750);
+    });
+
+    // ============================================================
+    // TOAST
+    // ============================================================
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer = null;
+
+    function showToast(text, icon = '✓') {
+      toastText.textContent = text;
+      toast.querySelector('span').textContent = icon;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // ============================================================
+    // VERSION SLIDE-OVER
+    // ============================================================
+    const overlay = document.getElementById('versionOverlay');
+    const versionList = document.getElementById('versionList');
+    const versionTitle = document.getElementById('versionTitle');
+    const versionSub = document.getElementById('versionSubtitle');
+    const versionClose = document.getElementById('versionClose');
+
+    function openVersionOverlay(client) {
+      versionTitle.textContent = `${client.name} — Choose Version`;
+      versionSub.textContent = `Select Minecraft version · total ${client.versions.length}`;
+      versionList.innerHTML = '';
+
+      let lastGroup = null;
+
+      client.versions.forEach((ver) => {
+        if (ver.group && ver.group !== lastGroup) {
+          const gh = document.createElement('div');
+          gh.className = 'version-group-header';
+          gh.textContent = ver.group;
+          versionList.appendChild(gh);
+          lastGroup = ver.group;
+        }
+
+        const link = document.createElement('a');
+        link.className = 'version-item';
+        link.href = ver.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+
+        const buildHTML = ver.build ? `<em>on ${ver.build}</em>` : '';
+        const forgeHTML = ver.forge ? '<span class="forge-badge">Forge</span>' : '';
+        const infoClass = ver.status === 'new' ? 'version-meta new' : 'version-meta';
+
+        link.innerHTML = `
+          <span class="version-name">${ver.v}${buildHTML}${forgeHTML}</span>
+          <span class="${infoClass}">${ver.info || ''}</span>
+          <span class="version-arrow">⬇</span>
+        `;
+
+        link.addEventListener('click', () => {
+          showToast(`${client.name} ${ver.v}${ver.forge ? ' (Forge)' : ''} — download started`, '⬇');
+          setTimeout(() => closeVersionOverlay(), 350);
+        });
+
+        versionList.appendChild(link);
+      });
+
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVersionOverlay() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    versionClose.addEventListener('click', closeVersionOverlay);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeVersionOverlay();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeVersionOverlay();
+    });
+
+    // ============================================================
+    // DOWNLOAD BUTTONS
+    // ============================================================
+    document.querySelectorAll('.btn-download').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const index = parseInt(btn.dataset.index, 10);
+        const client = clients[index];
+
+        if (client && client.versions) {
+          openVersionOverlay(client);
+          return;
+        }
+
+        if (btn.classList.contains('loading') || btn.classList.contains('done')) return;
+        const originalHTML = btn.innerHTML;
+
+        btn.classList.add('loading');
+        btn.innerHTML = `<span class="spinner"></span> Loading...`;
+
+        setTimeout(() => {
+          btn.classList.remove('loading');
+          btn.classList.add('done');
+          btn.innerHTML = `✓ Done`;
+          showToast(`${client.name} — download started`, '⬇');
+
+          setTimeout(() => {
+            btn.classList.remove('done');
+            btn.innerHTML = originalHTML;
+          }, 1800);
+        }, 1400);
+      });
+    });
+
+    // ============================================================
+    // HERO BUTTON
+    // ============================================================
+    document.getElementById('exploreBtn').addEventListener('click', () => {
+      document.getElementById('clients').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ============================================================
+    // PARTICLES
+    // ============================================================
+    const bg = document.getElementById('bgCanvas');
+
+    function createParticle() {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.bottom = `-10px`;
+      p.style.animationDuration = `${10 + Math.random() * 14}s`;
+      p.style.opacity = `${0.3 + Math.random() * 0.5}`;
+      p.style.width = p.style.height = `${1.5 + Math.random() * 2.5}px`;
+      bg.appendChild(p);
+      setTimeout(() => p.remove(), 24000);
+    }
+
+    for (let i = 0; i < 45; i++) setTimeout(createParticle, i * 300);
+    setInterval(createParticle, 500);
+
+    // ============================================================
+    // PARALLAX
+    // ============================================================
+    let mouseX = 0, mouseY = 0;
+    document.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function animateParallax() {
+      document.querySelectorAll('.bg-glow').forEach((el, i) => {
+        const depth = (i + 1) * 12;
+        el.style.transform = `translate(${mouseX * depth}px, ${mouseY * depth}px)`;
+      });
+      requestAnimationFrame(animateParallax);
+    }
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      animateParallax();
+    }
+
+    // ============================================================
+    // LIQUID GLASS (ybouane/liquidglass)
+    // ============================================================
+    let glassInstance = null;
+    try {
+      const glassConfig = JSON.stringify({
+        blurAmount: 0.06,
+        refraction: 0.95,
+        chromAberration: 0.0,
+        edgeHighlight: 0.35,
+        specular: 0.9,
+        fresnel: 1.2,
+        cornerRadius: 28,
+        zRadius: 42,
+        brightness: -0.04,
+        shadowOpacity: 0.6,
+        shadowSpread: 24,
+        tintStrength: 0.08,
+        floating: false
+      });
+
+      const buttonConfig = JSON.stringify({
+        button: true,
+        blurAmount: 0.03,
+        refraction: 1.0,
+        chromAberration: 0.0,
+        edgeHighlight: 0.45,
+        specular: 1.0,
+        fresnel: 1.4,
+        cornerRadius: 16,
+        zRadius: 26,
+        tintStrength: 0.06,
+        brightness: 0.06,
+        shadowOpacity: 0.5,
+        floating: false
+      });
+
+      document.querySelectorAll('.client-card').forEach(el => { el.dataset.config = glassConfig; });
+      document.querySelectorAll('.btn-glass').forEach(el => { el.dataset.config = buttonConfig; });
+
+      const root = document.body;
+      const glassElements = [
+        ...document.querySelectorAll('.client-card'),
+        ...document.querySelectorAll('.btn-glass')
+      ];
+
+      if (glassElements.length > 0) {
+        glassInstance = await LiquidGlass.init({ root, glassElements });
+        // Periodic refresh (background cube + particle animation means
+        // glass needs to re-sample the composite scene)
+        setInterval(() => {
+          if (glassInstance && typeof glassInstance.markChanged === 'function') {
+            glassInstance.markChanged();
+          }
+        }, 1000);
+      }
+    } catch (e) {
+      console.warn('LiquidGlass init failed, falling back to CSS backdrop-filter:', e);
+    }
+  </script>
+</body>
+</html>
